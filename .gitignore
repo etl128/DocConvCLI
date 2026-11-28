@@ -1,0 +1,24 @@
+# Python 缓存与编译产物
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 打包构建临时产物
+build/
+dist/
+*.spec
+
+# 本地二进制（由 GitHub Actions 三端构建后强制提交）
+bin/*
+
+# 临时目录与系统文件
+tmp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
