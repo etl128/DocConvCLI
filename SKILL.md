@@ -8,8 +8,9 @@ description: 多元文档格式转换执行引擎。支持 HTML 网页转高清 
 ## 一、执行优先级
 1. **首选**：按当前系统直接调用技能目录 `bin/` 下对应二进制：
    - Windows：`bin/docconv-win.exe`
-   - Linux：`bin/docconv-linux`
-   - macOS：`bin/docconv-macos`
+   - Linux (x86_64)：`bin/docconv-linux`
+   - Linux (ARM64)：`bin/docconv-linux-arm64`
+   - macOS (ARM64)：`bin/docconv-macos`
 2. **兜底**：当前平台无对应二进制时，改用 `python src/docconv_cli.py`（参数完全一致）。
 
 ## 二、调用与参数

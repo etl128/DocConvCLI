@@ -5,6 +5,7 @@
 产物自动输出到 ../bin/ 目录下。
 """
 
+import platform
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,9 @@ def get_target_name():
         return "docconv-win"
     if sys.platform == "darwin":
         return "docconv-macos"
+    arch = platform.machine().lower()
+    if arch in ("aarch64", "arm64"):
+        return "docconv-linux-arm64"
     return "docconv-linux"
 
 

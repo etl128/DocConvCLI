@@ -24,7 +24,7 @@ npx skills add etl128/DocConvCLI
 ## 目录结构
 - `README.md`：项目说明与开发维护指南（本文件）。
 - `SKILL.md`：面向 AI 的极简执行规范。
-- `bin/`：由 GitHub Actions 自动编译并回写的各平台单文件二进制产物（`docconv-win.exe` / `docconv-linux` / `docconv-macos`）。
+- `bin/`：由 GitHub Actions 自动编译并回写的各平台单文件二进制产物（`docconv-win.exe` / `docconv-linux` / `docconv-linux-arm64` / `docconv-macos`）。
 - `.github/workflows/build.yml`：GitHub Actions 三端自动构建与产物回写工作流。
 - `src/`：唯一同源 Python 源码与构建配置：
   - `docconv_cli.py`：统一 CLI 入口与自动路由调度。
