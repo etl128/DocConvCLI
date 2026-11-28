@@ -12,6 +12,7 @@ from pathlib import Path
 from common.utils import configure_stdio
 from converters import html2pdf, md2docx
 
+__version__ = "1.0.0"
 CONVERTER_MODULES = (html2pdf, md2docx)
 KNOWN_SUBCOMMANDS = {"html2pdf", "md2docx"}
 
@@ -37,6 +38,7 @@ def build_parser():
         prog="docconv",
         description="多元文档格式转换统一 CLI 引擎（支持 HTML->PDF、Markdown->Word，可持续扩展）",
     )
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     for mod in CONVERTER_MODULES:
         mod.register_parser(subparsers)

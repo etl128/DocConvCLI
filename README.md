@@ -35,7 +35,7 @@ npx skills add etl128/DocConvCLI
   - `requirements.txt`：Python 依赖清单。
 
 ## 跨平台构建与运行环境
-- **云端三端自动构建**：推送 `src/` 源码变更至 `main` 分支（或在 GitHub Actions 手动触发）后，云端自动并行构建 Windows / Linux / macOS 三端二进制并提交至 `bin/` 目录。
+- **云端四端自动构建**：推送 `src/` 源码变更至 `main` 分支（或在 GitHub Actions 手动触发）后，云端自动并行构建 Windows (x64) / Linux (x64) / Linux (ARM64) / macOS (ARM64) 四端二进制并提交至 `bin/` 目录；其中 Windows (x64) 产物在 Windows on ARM 环境下可原生兼容直接运行。
 - **本地构建**：安装 `src/requirements.txt` 中的依赖后，在目标操作系统上运行 `python src/build.py`，产物自动输出至 `bin/` 目录。
 - **独立运行说明**：
   - 产物已封装 Python 运行时及全部第三方库，目标机器无需安装 Python 或 Word/WPS。
