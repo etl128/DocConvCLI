@@ -28,6 +28,11 @@ def resolve_tmp_build_dir(skill_dir):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     src_dir = Path(__file__).resolve().parent
     skill_dir = src_dir.parent
     bin_dir = skill_dir / "bin"
