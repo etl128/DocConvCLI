@@ -21,6 +21,40 @@ npx skills add etl128/DocConvCLI
 - **html2pdf**：商业旅游详情页与长图文 HTML 转高清 PDF。内置真实图片解码转码（WebP/PNG/BMP 转白底 RGB JPEG）、防首图腰斩 `@media print` 样式注入、三端 Chromium 内核自动探测与终态体积审计。
 - **md2docx**：Markdown 单文件或目录批量转 Word (`.docx`)。支持完整基础与扩展语法（含删除线、表格表头底纹与跨页重复、多有序列表独立编号、引用内列表、UTF-8 BOM 兼容）、中英字体分离、Pillow 智能限宽与 WebP 自动转码嵌入、参考 Word 模板复用及终态体检。
 
+## 使用与参数说明
+
+支持**自动路由**（不写子命令：传入 `.md` 自动走 `md2docx`，传入 `.html` 或目录自动走 `html2pdf`）或**显式子命令**；查看版本号可使用 `-V` / `--version`。
+
+- Windows：`bin/docconv-win.exe [参数]`
+- Linux (x64)：`bin/docconv-linux [参数]`
+- Linux (ARM64)：`bin/docconv-linux-arm64 [参数]`
+- macOS (ARM64)：`bin/docconv-macos [参数]`
+- 源码运行：`python src/docconv_cli.py [参数]`
+
+### 1. 网页转 PDF (`html2pdf`)
+- **必选参数**：项目目录路径或 `.html` 文件路径
+- **常用可选参数**：
+  - `--html <文件名>`：目录内 HTML 文件名（默认 `index.html`）
+  - `-o, --output <路径>`：输出 PDF 路径（默认项目目录下 `行程详情.pdf`）
+  - `--skip-images`：跳过图片转码压缩
+  - `--browser <路径>`：手动指定 Chromium 内核浏览器路径
+  - `--max-width <像素>` / `--max-height <像素>`：图片缩放上限（默认 `1200×1600`）
+  - `--quality <1-100>`：JPEG 压缩质量（默认 `82`）
+- **推荐清晰度/体积档位**：
+  - 高：`--max-width 900 --quality 80`
+  - 标准：`--max-width 750 --quality 65`
+  - 低：`--max-width 640 --quality 50`
+
+### 2. Markdown 转 Word (`md2docx`)
+- **必选参数**：`.md` 文件路径，或包含 `.md` 文件的目录路径（批量转换）
+- **常用可选参数**：
+  - `-o, --output <路径>`：输出 `.docx` 路径或批量输出目录（默认同目录同名）
+  - `--font <字体名>`：中文字体（默认 `微软雅黑`）
+  - `--template <路径>`：参考 Word (`.docx`) 模板路径
+  - `--no-images`：不嵌入图片，仅保留 `[图片: alt]` 占位
+  - `--max-img-width <英寸>`：图片最大宽度上限（默认 `6.0`）
+  - `-v, --verbose`：输出详细日志
+
 ## 目录结构
 - `README.md`：项目说明与开发维护指南（本文件）。
 - `SKILL.md`：面向 AI 的极简执行规范。
