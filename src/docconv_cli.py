@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 from common.utils import configure_stdio
-from converters import html2pdf, md2docx
+from converters import html2pdf, md2docx, pdf2img
 
-__version__ = "1.0.0"
-CONVERTER_MODULES = (html2pdf, md2docx)
-KNOWN_SUBCOMMANDS = {"html2pdf", "md2docx"}
+__version__ = "1.1.0"
+CONVERTER_MODULES = (html2pdf, md2docx, pdf2img)
+KNOWN_SUBCOMMANDS = {"html2pdf", "md2docx", "pdf2img"}
 
 
 def infer_subcommand(argv):
@@ -30,6 +30,8 @@ def infer_subcommand(argv):
     suffix = p.suffix.lower()
     if suffix in (".md", ".markdown"):
         return ["md2docx", *argv]
+    if suffix == ".pdf":
+        return ["pdf2img", *argv]
     return ["html2pdf", *argv]
 
 

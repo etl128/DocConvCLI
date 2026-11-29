@@ -20,10 +20,11 @@ npx skills add etl128/DocConvCLI
 ## 已内置引擎
 - **html2pdf**：商业旅游详情页与长图文 HTML 转高清 PDF。内置真实图片解码转码（WebP/PNG/BMP 转白底 RGB JPEG）、防首图腰斩 `@media print` 样式注入、三端 Chromium 内核自动探测与终态体积审计。
 - **md2docx**：Markdown 单文件或目录批量转 Word (`.docx`)。支持完整基础与扩展语法（含删除线、表格表头底纹与跨页重复、多有序列表独立编号、引用内列表、UTF-8 BOM 兼容）、中英字体分离、Pillow 智能限宽与 WebP 自动转码嵌入、参考 Word 模板复用及终态体检。
+- **pdf2img**：PDF 单文件或目录批量转高清图片（PNG/JPG/WebP）或纵向长图拼接。基于 `pypdfium2` + `Pillow` 实现，四端零外部系统依赖，支持自定义 DPI、压缩质量与页码范围。
 
 ## 使用与参数说明
 
-支持**自动路由**（不写子命令：传入 `.md` 自动走 `md2docx`，传入 `.html` 或目录自动走 `html2pdf`）或**显式子命令**；查看版本号可使用 `-V` / `--version`。
+支持**自动路由**（不写子命令：传入 `.md` 自动走 `md2docx`，传入 `.pdf` 自动走 `pdf2img`，传入 `.html` 或目录自动走 `html2pdf`）或**显式子命令**；查看版本号可使用 `-V` / `--version`。
 
 - Windows：`bin/docconv-win.exe [参数]`
 - Linux (x64)：`bin/docconv-linux [参数]`
@@ -54,6 +55,16 @@ npx skills add etl128/DocConvCLI
   - `--no-images`：不嵌入图片，仅保留 `[图片: alt]` 占位
   - `--max-img-width <英寸>`：图片最大宽度上限（默认 `6.0`）
   - `-v, --verbose`：输出详细日志
+
+### 3. PDF 转图片 (`pdf2img`)
+- **必选参数**：`.pdf` 文件路径，或包含 `.pdf` 文件的目录路径（批量转换）
+- **常用可选参数**：
+  - `-o, --output <路径>`：输出图片目录路径（默认在源文件旁生成 `<文件名>_images` 目录）
+  - `--format <格式>`：输出格式 `png`（默认）/ `jpg` / `webp`
+  - `--dpi <数值>`：渲染清晰度 DPI（默认 `150`）
+  - `--quality <1-100>`：JPG/WebP 压缩质量（默认 `85`）
+  - `--pages <范围>`：指定页码范围，如 `1-3,5`（默认全部页面）
+  - `--merge`：将多页纵向拼接为一张长图
 
 ## 目录结构
 - `README.md`：项目说明与开发维护指南（本文件）。

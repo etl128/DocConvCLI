@@ -106,6 +106,8 @@ def main():
         str(src_dir),
         "--collect-data",
         "docx",
+        "--collect-binaries",
+        "pypdfium2_raw",
         *exclude_args,
         "--name",
         target_name,
